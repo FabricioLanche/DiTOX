@@ -1,5 +1,16 @@
 # DiTOX: Differential Testing of the ONNX Optimizer
 
+> Fork de [DiTOX](https://github.com/luludak/DiTOX).
+> Basado en el trabajo de Nikolaos Louloudakis y Ajitha Rajan (University of Edinburgh), presentado en la ACM SIGPLAN 2026 International Conference on Compiler Construction (CC'26, 2026).
+
+## Cambios en este fork
+
+- **Backend TVM Relax:** se incorpora Apache TVM como segundo optimizador, con importación ONNX→Relax, compilación en CPU y ejecución en VM. El trabajo evalúa 25 pases de optimización de forma individual (`docs/passes_tvm.txt`).
+- **Metodología de DiTOX adaptada:** se conserva la prueba diferencial original y se añade reoptimización pase por pase sobre Relax para localizar discrepancias entre el pipeline de referencia y el optimizado (`informe.tex`).
+- **Refactorización modular:** el código pasa de una estructura plana a paquetes bajo `src/` (helpers, optimizer, runner, orquestador de modelos y comparación de métricas), con configuraciones separadas en `configs/run/{onnx,tvm}/{complete,partial}`.
+- **Nuevos casos de uso:** clasificación y detección/segmentación de visión, reconocimiento corporal, voz (Citrinet, Whisper) y texto (generación, QA, sentiment y summarization), con manifiestos de modelos en `configs/models/`.
+- **Resultados reproducibles:** ejecución por familia con configuraciones *explore*/*isolate*, checkpointing por modelo en `results/checkpoints` y reportes agrupados por tarea en `results/`.
+
 DiTOX is a utility that enables differential testing of the ONNX Optimizer, by fetching automatically real-life ONNX models from the ONNX Model Hub and performing full and per-pass differential testing on the ONNX Optimizer.
 
 The publication associated with DiTOX was accepted and appeared in the [ACM SIGPLAN 2026 International Conference on Compiler Construction (CC'26)](https://conf.researchr.org/home/CC-2026).
